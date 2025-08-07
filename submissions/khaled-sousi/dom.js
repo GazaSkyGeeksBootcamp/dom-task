@@ -62,7 +62,7 @@ paragraph.textContent = "Authenticated"
 cardDiv.appendChild(heading2)
 cardDiv.appendChild(paragraph)
 
-document.body.appendChild(cardDiv)
+document.body.append(cardDiv)
 
 
 
