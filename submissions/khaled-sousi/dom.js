@@ -43,4 +43,47 @@ console.log(firstNode.nodeType) // 3 ==> after searching , 3 means its a new lin
 // -----------------------------------------------------------------------------
 
 
+//  Task 2: Synthetic DOM Injection
+
+// Using only DOM methods, construct this structure in memory, then attach it to the page
+
+const cardDiv = document.createElement("div")
+cardDiv.classList.add("card")
+cardDiv.dataset.role = "admin"
+
+
+const heading2 = document.createElement("h2")
+heading2.textContent = "Access Panel"
+
+const paragraph = document.createElement("p")
+paragraph.textContent = "Authenticated"
+
+
+cardDiv.appendChild(heading2)
+cardDiv.appendChild(paragraph)
+
+document.body.appendChild(cardDiv)
+
+
+
+// Log the value of the data-role as a JS property, not via .getAttribute.
+
+console.log(cardDiv.dataset.role)
+
+
+// Change the paragraph text to "Welcome back, Admin" using a property, not a method.
+paragraph.textContent = "Welcome back, Admin"
+
+// Add two classes to the div: "authenticated" and "highlight" using classList.
+
+cardDiv.classList.add("authenticated" , "highlight")
+
+
+// Challenge:
+// Use classList.contains() to verify that "card" still exists, and remove it while keeping the others.
+
+if (cardDiv.classList.contains("card")) {
+  cardDiv.classList.remove("card")
+}
+
 
