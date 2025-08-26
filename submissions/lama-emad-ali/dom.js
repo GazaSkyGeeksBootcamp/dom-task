@@ -30,14 +30,19 @@ const { nodeType, nodeName } = document.body.childNodes[0];
 console.log(`node type: ${nodeType}, node name: ${nodeName}`); // 3  #text
 
 // Is the first paragraph a sibling of the second, or a descendant?
-const firstP = document.querySelector("p");
-const secondP = firstP.nextElementSibling;
-console.log(`Is siblings?: ${firstP.parentElement === secondP.parentElement}`);
+const section = body.children[1].children[0];
+const firstP = section.children[0];
+const secondP = section.children[1];
+
+console.log(
+  "First <p> and second <p> are siblings:",
+  firstP.nextElementSibling === secondP
+);
 
 //Twist: Can you find any unexpected text nodes in the DOM structure? Log them and explain their origin.
 [...document.body.childNodes].forEach((node) => {
-  if (node.nodeType === 3) {
-    console.log("text Node:", node);
+  if (node.nodeType === 3 && node.nodeValue.trim() !== "") {
+    console.log("Unexpected text Node:", node.nodeValue);
   }
 });
 
