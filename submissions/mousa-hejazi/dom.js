@@ -19,17 +19,32 @@ console.log(document.body.childNodes.length - document.body.children.length);
 
 //Determine:
 //What is the nodeType and nodeName of the first node in document.body.childNodes?
-//nodeType : text node
+console.log("First nodeType:", document.body.childNodes[0].nodeType);
+// 3 = text node
+//كل رقم بيرمز لاشي معين زي مثلا
+// 1 = element node
+// 2 = attribute node
+//So nodeType : 3 : text node
+console.log("First nodeName:", document.body.childNodes[0].nodeName);
 //nodeName : #text
 
 //Is the first paragraph a sibling of the second, or a descendant?
+let firstP = document.querySelector("p");
+let siblingP = firstP.nextElementSibling
+console.log(
+  "Is first paragraph sibling of the second?",
+  firstP.nextElementSibling === siblingP ? "Yes, they are siblings" : "No"
+);
+
 //The first paragraph is a sibling of the second one and they are both children of the <section> element
 
 //Twist:
 //Can you find any unexpected text nodes in the DOM structure? Log them and explain their origin.
-//childNodesبتظهر لما نستخدم ال html tagsناتجة عن الفراغات (الاسطر الجديدة والمسافات) بين ال unexpected text nodesال
-console.log(document.body.childNodes);
-//htmlومصدرها هو المسافات بال text قيمتها Node Listبتظهر في ال
+document.body.childNodes.forEach((node)=>{
+  if(node.nodeType==3){
+    console.log("Unexpected Text Node :",node)
+  }
+})
 
 //tast 2 :
 
