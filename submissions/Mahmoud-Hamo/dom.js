@@ -16,11 +16,24 @@ console.log(document.body.childNodes.length); // 4
 // 4
 console.log(document.body.childNodes[0].nodeType); // 3 --> means text node, according to standard nodeType number
 console.log(document.body.childNodes[0].nodeName); // #text --> name of the text nodes
+const first = document.querySelector("section p:first-of-type");
+const second = document.querySelector("section p:last-of-type");
+if (first.parentNode === second.parentNode) {
+  console.log("The two <p> elements are siblings.");
+}
 // the first paragraph a sibling of the second, because both paragraphs are direct children of the same <section>
 
 // 5
-console.log(JSON.stringify(document.body.childNodes[0].nodeValue));
-console.log(JSON.stringify(document.body.childNodes[2].nodeValue));
+function unexpectedNodes(node) {
+  node.childNodes.forEach((child) => {
+    if (child.nodeType === 3) {
+      console.log(JSON.stringify(child.nodeValue));
+    }
+    unexpectedNodes(child);
+  });
+}
+
+unexpectedNodes(document.body);
 
 // the origin of this text nodes is whitespace and newlines between elements in HTML code.
 
@@ -49,5 +62,7 @@ structure.classList.add("authenticated", "highlight");
 
 // 4
 console.log(structure.classList.contains("card")); // true
-structure.classList.remove("card");
+if (structure.classList.contains("card")) {
+  structure.classList.remove("card");
+}
 console.log(structure.classList.contains("card")); // false
