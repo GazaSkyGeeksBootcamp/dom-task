@@ -40,7 +40,11 @@ console.log(p1 === p2.previousElementSibling)//true ,Then they are siblings ,
 //Twist:
 //Can you find any unexpected text nodes in the DOM structure? Log them and explain their origin
 
-console.log(document.body.childNodes)//[text, header, text, main, text, script]
+document.body.childNodes.forEach(node => {
+    if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== "") {
+        console.log("Unexpected text node:", node.textContent);
+    }
+});
 //Yes there is unexpected text nodes because spaces and new line between elements 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
