@@ -7,10 +7,23 @@ console.log(body.childNodes.length - body.children.length) // childNodes counts 
 // 2
 console.log(body.childNodes[0].nodeType); // it will print 3 for text node
 console.log(body.childNodes[0].nodeName) // it will print #text for text node
+
 // the first paragraph and second paragraph is siblings, because they have the same parent node (they are in same level in the DOM tree)
+const main = body.lastElementChild;       // <main>
+const section = main.firstElementChild;   // <section>
+
+// get the <p> elements by navigation
+const firstP = section.firstElementChild;
+const secondP = firstP.nextElementSibling;
+
+console.log(firstP.parentElement === secondP.parentElement); // true
 
 // There is unexpected text nodes, like whitespace or new line between elements, which are counted as text nodes in childNodes.
-
+body.childNodes.forEach(n => {
+    if (n.nodeType === 3 && n.textContent.trim() === "") {
+        console.log("Unexpected text node:", n);
+    }
+});
 
 
 // Task 2
@@ -23,7 +36,7 @@ h2.textContent = "Access Panel";
 const p = document.createElement("p")
 p.textContent = "Authenticated";
 card.append(h2, p);
-body.append(card);
+document.body.append(card);
 
 console.log(card.dataset.role)
 p.textContent = "Welcome back, Admin";
