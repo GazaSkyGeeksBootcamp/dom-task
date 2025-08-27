@@ -31,7 +31,10 @@ console.log("//////////////////////////////////")
 
 //اخوة لانه لهم نفس الاب الفقرتين جوا السيكشن وليس بداخل بعض لذلك يعتبرو اخوة
 
+const p1=document.querySelector('#p1');
 
+
+console.log(p1.parentElement === p1.nextElementSibling.parentElement);
 
 //Can you find any unexpected text nodes in the DOM structure? Log them and explain their origin
    
@@ -42,7 +45,9 @@ console.log("//////////////////////////////////")
 console.log( document.body.lastElementChild.previousSibling);
 
 
-console.log(document.body.childNodes)
+document.body.childNodes.forEach(node => {
+  console.log("Node:", node.nodeName, " Value:", JSON.stringify(node.nodeValue));
+});
 
 
 
