@@ -43,16 +43,9 @@ Text node after header tag
 Text node after main tag
 */
 
-/*
-document.body.childNodes.forEach((node, index) => {
-  if (node.nodeType === 3) { // 3 means Text Node
-    console.log(` Text node at index ${index}:`, `"${node.textContent}"`);
-    }
-});
-
-*/
-
-
+if (node.nodeType === 3 && node.textContent.trim() !== "") {
+  console.log(`Unexpected text node at index ${index}:`, `"${node.textContent}"`);
+}
 
 // Task2
 
