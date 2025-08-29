@@ -26,33 +26,33 @@ You’ve been handed a legacy HTML layout. Your mission is to reconstruct its st
 </body>
 ```
 
-### Instructions:
+### Instructions
 
 1. Starting from document.body, write code that logs (in order):
 
-- The tag name of the last element child of <main>, using only navigation properties (no query selectors).
+   - The tag name of the last element child of `<main>`, using only navigation properties (no query selectors).
 
-- The number of element children in <section> (not text nodes).
+   - The number of element children in `<section>` (not text nodes).
 
-- The difference in length between childNodes and children of <section>. Explain why they differ.
+   - The difference in length between childNodes and children of `<section>`. Explain why they differ.
 
 2. Determine:
 
-- What is the nodeType and nodeName of the first node in document.body.childNodes?
+   - What is the nodeType and nodeName of the first node in document.body.childNodes?
 
-- Is the first paragraph a sibling of the second, or a descendant?
+   - Is the first paragraph a sibling of the second, or a descendant?
 
-#### Twist:
+#### Twist
 
 Can you find any unexpected text nodes in the DOM structure? Log them and explain their origin.
 
 ## Task 2: Synthetic DOM Injection
 
-### Scenario:
+### Scenario
 
 You’re writing a script that dynamically injects a component into a clean HTML page. You are not allowed to use innerHTML.
 
-### Instructions:
+### Instructions
 
 Using only DOM methods, construct this structure in memory, then attach it to the page:
 
@@ -71,11 +71,11 @@ After appending it to the document body:
 
 - Add two classes to the div: "authenticated" and "highlight" using `classList`.
 
-### Challenge:
+### Challenge
 
 Use `classList.contains()` to verify that "card" still exists, and remove it while keeping the others.
 
-----
+---
 
 ## Submission Instructions
 
