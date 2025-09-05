@@ -1,6 +1,6 @@
 # Advanced DOM Tasks (No Events)
 
-These tasks are designed to deepen your understanding of the DOM, geometry, and browser APIs. No event listeners are allowed. Use only direct DOM APIs and scripting.
+These tasks are designed to deepen your understanding of the DOM, geometry, and browser APIs. No event listeners are allowed. Use only direct DOM APIs and scripting
 
 ---
 
